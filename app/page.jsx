@@ -205,7 +205,7 @@ export default function Home() {
               onSuccess={setTurnstileToken}
               onExpire={() => setTurnstileToken("")}
               onError={() => setTurnstileToken("")}
-              options={{ appearance: "interaction-only", theme: "light" }}
+              options={{ appearance: "always", theme: "light" }}
             />
 
             <div className="form-actions">
