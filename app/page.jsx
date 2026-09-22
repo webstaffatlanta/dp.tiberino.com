@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 const logoUrl =
   "https://labs.atlantasrl.com/tiberino/wp-content/uploads/2026/04/tiberino_logo_1_2025-copia.webp";
@@ -53,6 +54,8 @@ function Field({ id, label, type = "text", required = true, children }) {
 }
 
 export default function Home() {
+  const turnstileRef = useRef(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [submitState, setSubmitState] = useState({
     status: "idle",
     message: "",
@@ -77,6 +80,7 @@ export default function Home() {
         body: JSON.stringify({
           ...data,
           consenso: data.consenso === "on",
+          turnstileToken,
         }),
       });
       const result = await response.json().catch(() => ({
@@ -97,6 +101,9 @@ export default function Home() {
         status: "error",
         message: error.message,
       });
+    } finally {
+      setTurnstileToken("");
+      turnstileRef.current?.reset();
     }
   }
 
@@ -192,11 +199,20 @@ export default function Home() {
               </span>
             </label>
 
+            <Turnstile
+              ref={turnstileRef}
+              siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+              onSuccess={setTurnstileToken}
+              onExpire={() => setTurnstileToken("")}
+              onError={() => setTurnstileToken("")}
+              options={{ appearance: "interaction-only", theme: "light" }}
+            />
+
             <div className="form-actions">
               <button
                 type="submit"
                 className="submit-button"
-                disabled={submitState.status === "loading"}
+                disabled={submitState.status === "loading" || !turnstileToken}
               >
                 {submitState.status === "loading" ? "Invio..." : "Invia richiesta"}
               </button>

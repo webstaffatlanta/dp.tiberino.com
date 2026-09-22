@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { Turnstile } from "@marsidev/react-turnstile";
 
 const logoUrl =
   "https://labs.atlantasrl.com/tiberino/wp-content/uploads/2026/04/tiberino_logo_1_2025-copia.webp";
@@ -53,6 +54,8 @@ function Field({ id, label, type = "text", required = true, children }) {
 }
 
 export default function EnglishPage() {
+  const turnstileRef = useRef(null);
+  const [turnstileToken, setTurnstileToken] = useState("");
   const [submitState, setSubmitState] = useState({
     status: "idle",
     message: "",
@@ -77,6 +80,7 @@ export default function EnglishPage() {
         body: JSON.stringify({
           ...data,
           consenso: data.consenso === "on",
+          turnstileToken,
         }),
       });
 
@@ -94,6 +98,9 @@ export default function EnglishPage() {
         status: "error",
         message: error.message,
       });
+    } finally {
+      setTurnstileToken("");
+      turnstileRef.current?.reset();
     }
   }
 
@@ -190,7 +197,7 @@ export default function EnglishPage() {
 
 
             <label className="consent">
-              <input name="privacy" type="checkbox" required />
+              <input name="consenso" type="checkbox" required />
               <span>
                 I have read and accept the{" "}
                 <a href="https://tiberino.com/policies/privacy-policy" target="_blank">Privacy Policy</a>{" "}
@@ -199,11 +206,20 @@ export default function EnglishPage() {
               </span>
             </label>
 
+            <Turnstile
+              ref={turnstileRef}
+              siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+              onSuccess={setTurnstileToken}
+              onExpire={() => setTurnstileToken("")}
+              onError={() => setTurnstileToken("")}
+              options={{ appearance: "interaction-only", theme: "light" }}
+            />
+
             <div className="form-actions">
               <button
                 type="submit"
                 className="submit-button"
-                disabled={submitState.status === "loading"}
+                disabled={submitState.status === "loading" || !turnstileToken}
               >
                 {submitState.status === "loading" ? "Sending..." : "Submit request"}
               </button>
