@@ -239,6 +239,7 @@ export default function Home() {
           Powered by SudAlimenta Srl
         </p>
         <nav aria-label="Informative Tiberino">
+          <a href="/diventa-partner">Diventa partner</a>
           {policyLinks.map(([label, href]) => (
             <a key={href} href={href} target="_blank">
               {label}

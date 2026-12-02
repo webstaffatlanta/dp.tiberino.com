@@ -246,6 +246,7 @@ export default function EnglishPage() {
           Powered by SudAlimenta Srl
         </p>
         <nav aria-label="Tiberino policies">
+          <a href="/en/become-partner">Become a partner</a>
           {policyLinks.map(([label, href]) => (
             <a key={href} href={href} target="_blank">
               {label}
