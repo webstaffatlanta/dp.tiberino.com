@@ -1,0 +1,820 @@
+/* ============================================================
+   Landing rivenditori per i mercati esteri (versione inglese).
+
+   CSS della bozza approvata, riportato invariato e limitato a
+   .rt-page: le regole non escono dalla pagina.
+   ============================================================ */
+
+.rt-page {
+  color-scheme: light;
+  --red: #a81d2d;
+  --red-deep: #7c1220;
+  --ink: #1c1314;
+  --muted: #6a5a58;
+  --cream: #fbf6ee;
+  --paper: #ffffff;
+  --mustard: #f1bf2d;
+  --line: #e7dccf;
+  --tbd: #c9ecff;
+  --display: var(--pt-font-display), "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: var(--pt-font-body), "Barlow", "Segoe UI", system-ui, sans-serif;
+
+  margin: 0;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 17.5px;
+  line-height: 1.55;
+}
+
+.rt-page * {
+  box-sizing: border-box;
+}
+
+.rt-page img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.rt-page a {
+  color: inherit;
+}
+
+.rt-page h1,
+.rt-page h2,
+.rt-page h3 {
+  font-family: var(--display);
+  text-transform: uppercase;
+  line-height: 0.98;
+  margin: 0;
+  text-wrap: balance;
+  letter-spacing: 0.005em;
+}
+
+.rt-page h1 {
+  font-size: clamp(2.6rem, 5.8vw, 4.7rem);
+  font-weight: 800;
+}
+
+.rt-page h2 {
+  font-size: clamp(2rem, 4.2vw, 3.2rem);
+  font-weight: 800;
+}
+
+.rt-page h3 {
+  font-size: 1.45rem;
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.rt-page p {
+  margin: 0;
+  max-width: 60ch;
+}
+
+.rt-page .wrap {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 22px;
+}
+
+.rt-page section {
+  padding: 76px 0;
+}
+
+.rt-page .kicker {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--red);
+  margin: 0;
+}
+
+.rt-page .head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 38px;
+}
+
+.rt-page .head p {
+  color: var(--muted);
+  font-size: 1.08rem;
+}
+
+.rt-page .white {
+  background: var(--paper);
+}
+
+.rt-page .tbd {
+  background: var(--tbd);
+  color: #06384f;
+  border: 1px dashed #5aa9cf;
+  border-radius: 5px;
+  padding: 0 7px;
+  font-family: var(--body);
+  font-weight: 600;
+  font-size: 0.9em;
+  text-transform: none;
+  letter-spacing: 0;
+  line-height: 1.5;
+  display: inline-block;
+}
+
+/* ---------- Barra di navigazione ---------- */
+
+.rt-page .nav {
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+  padding: 14px 0;
+}
+
+.rt-page .nav .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.rt-page .logo img {
+  width: 150px;
+}
+
+.rt-page .nav-links {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-wrap: wrap;
+}
+
+.rt-page .nav-links a {
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 0.98rem;
+}
+
+.rt-page .nav-links a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Bottoni ---------- */
+
+.rt-page .btn {
+  display: inline-block;
+  text-decoration: none;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: var(--mustard);
+  color: var(--ink);
+  border: 0;
+  border-radius: 6px;
+  padding: 15px 34px;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, 0.28);
+}
+
+.rt-page .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.28);
+}
+
+.rt-page .btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.rt-page .btn.red {
+  background: var(--red);
+  color: #fff;
+}
+
+.rt-page .btn.small {
+  font-size: 1.05rem;
+  padding: 10px 20px;
+  box-shadow: 0 3px 0 rgba(0, 0, 0, 0.25);
+}
+
+/* ---------- Apertura ---------- */
+
+.rt-page .hero {
+  background: var(--red);
+  color: #fff;
+  padding: 64px 0 70px;
+  overflow: hidden;
+}
+
+.rt-page .hero .wrap {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 48px;
+  align-items: center;
+}
+
+.rt-page .hero-text {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rt-page .hero .kicker {
+  color: var(--mustard);
+}
+
+.rt-page .hero h1 em {
+  font-style: normal;
+  color: var(--mustard);
+}
+
+.rt-page .lead {
+  font-size: 1.22rem;
+  line-height: 1.5;
+  max-width: 48ch;
+}
+
+.rt-page .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 26px;
+  align-items: center;
+  margin-top: 4px;
+}
+
+.rt-page .cta-row a.link {
+  font-weight: 600;
+}
+
+.rt-page .micro {
+  font-size: 0.92rem;
+  opacity: 0.92;
+  max-width: 52ch;
+}
+
+.rt-page .hero-photo {
+  border-radius: 18px;
+  width: 100%;
+  max-width: 440px;
+  justify-self: center;
+  border: 8px solid var(--mustard);
+  box-shadow: 0 26px 50px rgba(0, 0, 0, 0.35);
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+/* ---------- Numeri ---------- */
+
+.rt-page .facts {
+  background-color: var(--mustard);
+  background-image: radial-gradient(circle at 12% 30%, #1c1314 0 7px, transparent 8px),
+    radial-gradient(circle at 31% 82%, #1c1314 0 4px, transparent 5px),
+    radial-gradient(circle at 58% 14%, #1c1314 0 5px, transparent 6px),
+    radial-gradient(circle at 77% 70%, #1c1314 0 8px, transparent 9px),
+    radial-gradient(circle at 93% 26%, #1c1314 0 4px, transparent 5px);
+  background-size: 330px 150px;
+  padding: 22px 0;
+}
+
+.rt-page .facts .wrap {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+
+.rt-page .fact {
+  background: var(--paper);
+  border-radius: 10px;
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 2px solid var(--ink);
+}
+
+.rt-page .fact b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 2.3rem;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.rt-page .fact span {
+  font-size: 0.92rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+
+/* ---------- La promessa ---------- */
+
+.rt-page .promise {
+  background: var(--ink);
+  color: #fff;
+  padding: 64px 0;
+}
+
+.rt-page .promise .wrap {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 44px;
+  align-items: center;
+}
+
+.rt-page .promise img {
+  width: 230px;
+  border-radius: 50%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.5);
+}
+
+.rt-page .promise blockquote {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: clamp(1.9rem, 4vw, 3.1rem);
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.rt-page .promise blockquote em {
+  font-style: normal;
+  color: var(--mustard);
+}
+
+.rt-page .promise p {
+  margin-top: 16px;
+  color: #eadfda;
+  font-size: 1.1rem;
+}
+
+/* ---------- Confronto ---------- */
+
+.rt-page .vs {
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--paper);
+}
+
+.rt-page .vs-scroll {
+  overflow-x: auto;
+}
+
+.rt-page .vs table {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 680px;
+}
+
+.rt-page .vs th,
+.rt-page .vs td {
+  text-align: left;
+  padding: 15px 18px;
+  vertical-align: top;
+  border-top: 1px solid var(--line);
+}
+
+.rt-page .vs thead th {
+  border-top: 0;
+  font-family: var(--display);
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.rt-page .vs thead th:last-child {
+  background: var(--red);
+  color: #fff;
+}
+
+.rt-page .vs tbody th {
+  font-weight: 600;
+  color: var(--muted);
+  width: 20%;
+  font-size: 0.95rem;
+}
+
+.rt-page .vs td {
+  color: var(--muted);
+}
+
+.rt-page .vs td:last-child {
+  background: #fbeceb;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Come funziona ---------- */
+
+.rt-page .grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.rt-page .grid3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.rt-page .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rt-page figure {
+  margin: 0;
+}
+
+.rt-page figure img {
+  border-radius: 14px;
+  width: 100%;
+}
+
+.rt-page figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+  padding-top: 9px;
+}
+
+.rt-page .vcg {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--paper);
+  margin-top: 6px;
+}
+
+.rt-page .vcg div {
+  padding: 14px 16px;
+  border-left: 2px solid var(--ink);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.rt-page .vcg div:first-child {
+  border-left: 0;
+}
+
+.rt-page .vcg b {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 1.7rem;
+  text-transform: uppercase;
+  color: var(--red);
+  line-height: 1;
+}
+
+.rt-page .vcg span {
+  font-size: 0.9rem;
+  color: var(--muted);
+  line-height: 1.3;
+}
+
+.rt-page .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rt-page .chip {
+  display: inline-flex;
+  align-items: center;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 15px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  background: var(--paper);
+}
+
+/* ---------- Perché conviene al negozio ---------- */
+
+.rt-page .why {
+  background: var(--ink);
+  color: #fff;
+}
+
+.rt-page .why .kicker {
+  color: var(--mustard);
+}
+
+.rt-page .why figcaption {
+  color: #cbbdb8;
+}
+
+.rt-page .reason {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 18px;
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.rt-page .reason:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.rt-page .reason .n {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 3.6rem;
+  line-height: 0.85;
+  color: var(--mustard);
+}
+
+.rt-page .reason h3 {
+  margin-bottom: 8px;
+}
+
+.rt-page .reason p {
+  color: #eadfda;
+}
+
+.rt-page .reason q {
+  display: block;
+  margin-top: 10px;
+  font-style: italic;
+  color: #fff;
+  quotes: "\201C" "\201D";
+}
+
+/* ---------- La gamma ---------- */
+
+.rt-page .regions {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.rt-page .region {
+  background: var(--paper);
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.rt-page .region small {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  font-size: 0.95rem;
+}
+
+.rt-page .region h3 {
+  font-size: 1.3rem;
+}
+
+.rt-page .region span {
+  font-size: 0.92rem;
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* ---------- Come iniziare ---------- */
+
+.rt-page .entry {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.rt-page .entry img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+
+.rt-page .entry .body {
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.rt-page .entry .tag {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  color: var(--red);
+}
+
+.rt-page .entry p {
+  font-size: 1rem;
+  color: #3f3332;
+}
+
+.rt-page .entry .for {
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Dettagli pratici ---------- */
+
+.rt-page .card {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 26px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rt-page .card p {
+  font-size: 1rem;
+  color: #3f3332;
+}
+
+.rt-page .four {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+
+.rt-page .fork {
+  margin-top: 22px;
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 28px;
+  border: 2px solid var(--ink);
+}
+
+/* ---------- Passi ---------- */
+
+.rt-page .steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  counter-reset: s;
+}
+
+.rt-page .step {
+  padding: 6px 28px 6px 0;
+  margin-right: 28px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  counter-increment: s;
+}
+
+.rt-page .step:last-child {
+  border-right: 0;
+  margin-right: 0;
+}
+
+.rt-page .step::before {
+  content: counter(s);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 4.4rem;
+  line-height: 0.85;
+  color: var(--red);
+}
+
+.rt-page .step p {
+  font-size: 1rem;
+  color: #3f3332;
+}
+
+/* ---------- Chiusura ---------- */
+
+.rt-page .final {
+  background: var(--red);
+  color: #fff;
+  padding: 88px 0;
+}
+
+.rt-page .final .wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  align-items: flex-start;
+}
+
+.rt-page .final p {
+  font-size: 1.18rem;
+  max-width: 54ch;
+}
+
+.rt-page .final .micro {
+  font-size: 0.95rem;
+}
+
+.rt-page .claim {
+  font-family: var(--display);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 1rem;
+  color: var(--mustard);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 960px) {
+  .rt-page .hero .wrap,
+  .rt-page .grid2,
+  .rt-page .promise .wrap {
+    grid-template-columns: 1fr;
+  }
+
+  .rt-page .promise img {
+    width: 170px;
+  }
+
+  .rt-page .facts .wrap {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .rt-page .grid3,
+  .rt-page .four {
+    grid-template-columns: 1fr;
+  }
+
+  .rt-page .regions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .rt-page .steps {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+
+  .rt-page .step {
+    border-right: 0;
+    margin-right: 0;
+    padding-right: 0;
+  }
+
+  .rt-page section {
+    padding: 56px 0;
+  }
+}
+
+@media (max-width: 540px) {
+  .rt-page .fact b {
+    font-size: 1.9rem;
+  }
+
+  .rt-page .vcg {
+    grid-template-columns: 1fr;
+  }
+
+  .rt-page .vcg div {
+    border-left: 0;
+    border-top: 2px solid var(--ink);
+  }
+
+  .rt-page .vcg div:first-child {
+    border-top: 0;
+  }
+
+  .rt-page .regions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rt-page .btn {
+    transition: none;
+  }
+}

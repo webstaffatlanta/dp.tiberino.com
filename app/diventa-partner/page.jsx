@@ -9,11 +9,6 @@ export const metadata = {
   description: content.meta.description,
   alternates: {
     canonical: absoluteUrl(content.path),
-    languages: {
-      "it-IT": absoluteUrl(content.path),
-      "en": absoluteUrl(content.alternate.href),
-      "x-default": absoluteUrl(partnerContent.it.path),
-    },
   },
 };
 
